@@ -1,0 +1,47 @@
+# Decisões técnicas e trade-offs
+
+Registro curto, em formato ADR (contexto → decisão → consequência), das escolhas de arquitetura. Alimenta a seção "decisões técnicas e trade-offs" do README.
+
+## 1. Next.js App Router (não Pages Router)
+
+**Contexto:** o case permite escolher. **Decisão:** App Router com React Server Components. **Consequência:** fetch de dados roda no servidor para Vitrine/PDP sem estado de loading manual no cliente, `loading.tsx`/`error.tsx` cobrem boa parte do requisito de estados de interface nativamente; em troca, a fronteira server/client exige atenção (ver seção de camadas).
+
+## 2. Camadas: `app → components/hooks → services/store → lib`
+
+**Contexto:** precisávamos de testabilidade isolada e de um ponto único de acoplamento com a DummyJSON. **Decisão:** regra de dependência unidirecional — componentes nunca chamam `services/` direto; client components só falam com `hooks/`. **Consequência:** cada camada testa sem depender da de cima. **Trade-off consciente:** sem repository pattern/interfaces/DI — um único backend não justifica essa abstração (YAGNI).
+
+## 3. Gerenciamento de estado da sacola: Zustand + `persist`
+
+**Contexto:** carrinho precisa sobreviver a reload (requisito obrigatório). **Decisão:** Zustand com middleware `persist` (localStorage) em vez de Context+useReducer ou Redux. **Consequência:** persistência "de graça", sem boilerplate de Context, e sem overhead de Redux para um estado deste tamanho.
+
+## 4. Sem React Query/SWR
+
+**Contexto:** cache de dados remotos buscados no cliente. **Decisão:** não usar — Vitrine/PDP buscam no servidor (cache nativo do Next.js: memoização de request, Data Cache/Cache Components, Full Route Cache); a Sacola é estado local, não dado remoto, resolvido por `persist`. **Gatilho de reversão:** se o roadmap trouxer busca instantânea (autocomplete) ou infinite scroll client-driven, reavaliar.
+
+## 5. Estratégia de renderização e cache (Next.js 16 Cache Components)
+
+**Contexto:** o `create-next-app` desta versão (16.5.1) já inicializa o projeto com `cacheComponents: true` e `partialPrefetching: true` em `next.config.ts`. Confirmado na doc local (`node_modules/next/dist/docs/app/api-reference/directives/use-cache.md`, mais confiável que busca externa porque já casa com a versão instalada): com Cache Components, **fetch é dinâmico por padrão** — o cache passa a ser opt-in via a diretiva `'use cache'` (estabilizada na v16, antes experimental na v15). Funções/componentes com `'use cache'` não podem ler `searchParams`/`cookies()`/`headers()` diretamente; esses valores precisam ser resolvidos fora do escopo cacheado e passados como argumento.
+
+**Decisão:** o cache fica isolado em `services/` (`products.service.ts`, `categories.service.ts`) — cada função de busca recebe `'use cache'` + `cacheLife()` (tempo) + `cacheTag()` (invalidação sob demanda, ex. `'products'`), e recebe `category`/`page`/`id` já resolvidos como argumentos primitivos. As páginas (`app/page.tsx`, `app/produto/[id]/page.tsx`) continuam dinâmicas onde precisam ler `searchParams`, mas delegam a busca cacheada para o service — isso é exatamente a função que a camada `services/` já tinha no desenho (ponto único que sabe como buscar dado), então Cache Components não muda a arquitetura, só onde a diretiva é colocada.
+
+**Por quê não o modelo antigo (`fetch(..., { next: { revalidate } })`):** ainda funciona, mas lutar contra o default do scaffold (desligando `cacheComponents`) adicionaria complexidade sem ganho — é o modelo atual e estável do framework nesta versão.
+
+## 6. Styling: Tailwind CSS v4 (CSS-first, sem `tailwind.config.ts`)
+
+**Contexto:** o scaffold já vem com Tailwind v4, que configura tudo via `@import "tailwindcss"` em `globals.css` (sem arquivo de config JS/TS). **Decisão:** tokens de marca (cores, nome fictício) ficam em `src/lib/brand.ts` (valor) + `@theme` no CSS (apresentação), em vez de recriar um `tailwind.config.ts` que a v4 não exige. **Consequência:** menos um arquivo de configuração para manter.
+
+## 7. Testes: Vitest + React Testing Library, Playwright para E2E
+
+**Contexto:** performance e integração nativa com o ecossistema Vite/Next atual. **Decisão:** Vitest+RTL para unit/integration da sacola; Playwright para o caminho feliz completo. **Nota de setup:** `vite-tsconfig-paths` foi avaliado e removido — o Vite atual já resolve `tsconfig.json#paths` nativamente via `resolve.tsconfigPaths: true`, uma dependência a menos.
+
+## 8. Lint/format
+
+**Contexto:** `eslint-config-next` já inclui `eslint-plugin-jsx-a11y` (não precisa instalar separado — crítico para o requisito de acessibilidade). **Decisão adicional:** `eslint-plugin-tailwindcss` (v4.4.0, com suporte a Tailwind v4 confirmado via `peerDependencies` antes de instalar) + `prettier-plugin-tailwindcss` para ordenação automática de classes. `husky`+`lint-staged` garantem que isso roda sem depender de lembrete manual. TypeScript com `noUncheckedIndexedAccess` ativado.
+
+## 9. Rastreamento de eventos (marketing)
+
+**Contexto:** time de marketing precisa de dados de funil sem reinstrumentação futura. **Decisão:** camada própria em `src/lib/analytics/` (catálogo de eventos tipado + `track()` que empilha em `window.dataLayer`, padrão GTM/GA4), chamada só a partir de `hooks/`. Troca de provedor real fica isolada em `track.ts`.
+
+## 10. Confidencialidade
+
+**Contexto:** repositório será público. **Decisão:** nome genérico do projeto (`ecommerce-case`), marca fictícia (`Veloura`) centralizada em `src/lib/brand.ts`, `instruções.md` (brief do processo) fora do controle de versão. Varredura final de confidencialidade antes da entrega (Fase 7 do `plan.md`).
