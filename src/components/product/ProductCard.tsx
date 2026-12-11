@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Price } from "@/components/ui/Price";
 import { useAnalytics } from "@/hooks/useAnalytics";
-import { useCart, useCartItemQuantity } from "@/hooks/useCart";
+import { useCartActions, useCartItemQuantity } from "@/hooks/useCart";
 import { useCartHydrated } from "@/hooks/useCartHydrated";
 import { buildProductPath } from "@/lib/slug";
 import type { Product } from "@/lib/types";
@@ -21,7 +21,7 @@ export function ProductCard({
   index = 0,
 }: ProductCardProps) {
   const track = useAnalytics();
-  const { addItem, updateQuantity } = useCart();
+  const { addItem, updateQuantity } = useCartActions();
   const quantity = useCartItemQuantity(product.id);
   const hydrated = useCartHydrated();
   const outOfStock = product.stock <= 0;

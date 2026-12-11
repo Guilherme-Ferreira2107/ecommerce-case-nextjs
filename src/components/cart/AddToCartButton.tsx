@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useAnalytics } from "@/hooks/useAnalytics";
-import { useCart, useCartItemQuantity } from "@/hooks/useCart";
+import { useCartActions, useCartItemQuantity } from "@/hooks/useCart";
 import { useCartHydrated } from "@/hooks/useCartHydrated";
 import type { Product } from "@/lib/types";
 
@@ -12,7 +12,7 @@ interface AddToCartButtonProps {
 }
 
 export function AddToCartButton({ product }: AddToCartButtonProps) {
-  const { addItem, updateQuantity, removeItem } = useCart();
+  const { addItem, updateQuantity, removeItem } = useCartActions();
   const quantity = useCartItemQuantity(product.id);
   const hydrated = useCartHydrated();
   const track = useAnalytics();

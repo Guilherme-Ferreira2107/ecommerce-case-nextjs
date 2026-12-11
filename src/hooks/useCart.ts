@@ -34,3 +34,24 @@ export function useCartItemQuantity(productId: number): number {
       state.items.find((item) => item.productId === productId)?.quantity ?? 0,
   );
 }
+
+/**
+ * Só as ações (referências estáveis do Zustand — nunca mudam de identidade).
+ * Pra quem só precisa adicionar/ajustar/remover sem exibir `items`,
+ * `subtotal` ou `itemCount`: `useCart()` inteiro re-renderiza em *qualquer*
+ * mudança da sacola (ex. os 12 cards da vitrine re-renderizando toda vez
+ * que a quantidade de QUALQUER produto muda, não só o deles).
+ */
+export function useCartActions() {
+  const addItem = useCartStore((state) => state.addItem);
+  const removeItem = useCartStore((state) => state.removeItem);
+  const updateQuantity = useCartStore((state) => state.updateQuantity);
+  const clear = useCartStore((state) => state.clear);
+
+  return { addItem, removeItem, updateQuantity, clear };
+}
+
+/** Só a contagem total de itens — usado pelo badge do header (toda página). */
+export function useCartItemCount(): number {
+  return useCartStore(selectItemCount);
+}

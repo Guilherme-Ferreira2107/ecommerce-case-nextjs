@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useCart } from "@/hooks/useCart";
+import { useCartItemCount } from "@/hooks/useCart";
 import { useCartHydrated } from "@/hooks/useCartHydrated";
 
 export function CartLink() {
-  const { itemCount } = useCart();
+  const itemCount = useCartItemCount();
   const hydrated = useCartHydrated();
   const showBadge = hydrated && itemCount > 0;
 
