@@ -10,25 +10,17 @@ export class DummyJsonError extends Error {
   }
 }
 
-interface DummyJsonFetchOptions {
-  /** Seconds before Next.js revalidates the cached response. Omit for no caching. */
-  revalidate?: number;
-}
-
-export async function dummyJsonFetch<T>(
-  path: string,
-  options: DummyJsonFetchOptions = {},
-): Promise<T> {
+/**
+ * Thin fetch wrapper for the DummyJSON API. Caching is handled one layer up,
+ * by the `'use cache'` directive on the services that call this (see
+ * docs/decisions.md item 5) — this function stays a plain, uncached fetch.
+ */
+export async function dummyJsonFetch<T>(path: string): Promise<T> {
   const url = `${BASE_URL}${path}`;
 
   let res: Response;
   try {
-    res = await fetch(url, {
-      next:
-        options.revalidate !== undefined
-          ? { revalidate: options.revalidate }
-          : undefined,
-    });
+    res = await fetch(url);
   } catch {
     throw new DummyJsonError(`Falha de rede ao acessar ${path}`);
   }

@@ -38,6 +38,8 @@ Registro curto, em formato ADR (contexto → decisão → consequência), das es
 
 **Contexto:** `eslint-config-next` já inclui `eslint-plugin-jsx-a11y` (não precisa instalar separado — crítico para o requisito de acessibilidade). **Decisão adicional:** `eslint-plugin-tailwindcss` (v4.4.0, com suporte a Tailwind v4 confirmado via `peerDependencies` antes de instalar) + `prettier-plugin-tailwindcss` para ordenação automática de classes. `husky`+`lint-staged` garantem que isso roda sem depender de lembrete manual. TypeScript com `noUncheckedIndexedAccess` ativado.
 
+**Ajuste feito na Fase 1:** desligamos a regra `tailwindcss/classnames-order` do plugin ESLint — ela não resolve corretamente os tokens customizados do `@theme` (`text-ink`, `bg-brand`, etc.) e entra em conflito com a ordenação que o `prettier-plugin-tailwindcss` já aplica. Mantivemos as demais regras do plugin (classe inválida, classe contraditória), só a ordenação ficou exclusivamente com o Prettier.
+
 ## 9. Rastreamento de eventos (marketing)
 
 **Contexto:** time de marketing precisa de dados de funil sem reinstrumentação futura. **Decisão:** camada própria em `src/lib/analytics/` (catálogo de eventos tipado + `track()` que empilha em `window.dataLayer`, padrão GTM/GA4), chamada só a partir de `hooks/`. Troca de provedor real fica isolada em `track.ts`.

@@ -13,6 +13,12 @@ const eslintConfig = defineConfig([
         cssConfigPath: "src/app/globals.css",
       },
     },
+    rules: {
+      ...tailwindcss.configs.recommended.rules,
+      // Ordering is owned by prettier-plugin-tailwindcss (docs/decisions.md #8);
+      // this rule doesn't resolve our custom @theme tokens correctly and fights prettier's order.
+      "tailwindcss/classnames-order": "off",
+    },
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([

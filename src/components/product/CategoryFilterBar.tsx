@@ -1,0 +1,52 @@
+"use client";
+
+import { useProductFilters } from "@/hooks/useProductFilters";
+import type { Category } from "@/lib/types";
+
+interface CategoryFilterBarProps {
+  categories: Category[];
+}
+
+export function CategoryFilterBar({ categories }: CategoryFilterBarProps) {
+  const { category, setCategory } = useProductFilters();
+
+  return (
+    <nav
+      aria-label="Filtrar por categoria"
+      className="-mx-1 overflow-x-auto pb-1"
+    >
+      <ul className="flex gap-2 px-1">
+        <li>
+          <button
+            type="button"
+            aria-pressed={category === undefined}
+            onClick={() => setCategory(undefined)}
+            className={`rounded-full border px-3 py-1.5 text-sm whitespace-nowrap ${
+              category === undefined
+                ? "border-brand bg-brand text-brand-ink"
+                : "border-line text-ink-soft"
+            }`}
+          >
+            Todos
+          </button>
+        </li>
+        {categories.map((cat) => (
+          <li key={cat.slug}>
+            <button
+              type="button"
+              aria-pressed={category === cat.slug}
+              onClick={() => setCategory(cat.slug)}
+              className={`rounded-full border px-3 py-1.5 text-sm whitespace-nowrap ${
+                category === cat.slug
+                  ? "border-brand bg-brand text-brand-ink"
+                  : "border-line text-ink-soft"
+              }`}
+            >
+              {cat.name}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
