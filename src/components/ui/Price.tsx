@@ -24,7 +24,7 @@ export function Price({
       <span className="hang-tag bg-chalk text-chalk-ink -rotate-2 rounded-sm px-2 py-1 text-xs font-bold shadow-sm">
         {currencyFormatter.format(discountedPrice)}
         {hasDiscount && (
-          <span className="text-chalk-ink/60 font-medium line-through">
+          <span className="text-chalk-ink/75 font-medium line-through">
             {currencyFormatter.format(price)}
           </span>
         )}

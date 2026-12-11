@@ -4,29 +4,13 @@ import { CategoryFilterBar } from "@/components/product/CategoryFilterBar";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { ProductGridSkeleton } from "@/components/product/ProductGridSkeleton";
 import { BRAND } from "@/lib/brand";
-import { translateCategory } from "@/lib/category-labels";
 import { getCategories } from "@/services/categories.service";
 
-export async function generateMetadata(
-  props: PageProps<"/">,
-): Promise<Metadata> {
-  const params = await props.searchParams;
-  const categorySlug =
-    typeof params.category === "string" ? params.category : undefined;
-
-  if (!categorySlug) {
-    return {
-      title: `Vitrine · ${BRAND.name}`,
-      description: BRAND.description,
-    };
-  }
-
-  const categoryName = translateCategory(categorySlug, categorySlug);
-  return {
-    title: `Vitrine · ${categoryName} · ${BRAND.name}`,
-    description: `Produtos de ${categoryName} na ${BRAND.name}.`,
-  };
-}
+export const metadata: Metadata = {
+  // title.template from the root layout doesn't reach this page — see ADR #5 addendum.
+  title: `Vitrine · ${BRAND.name}`,
+  description: BRAND.description,
+};
 
 export default function Home(props: PageProps<"/">) {
   return (

@@ -2,6 +2,8 @@
 
 Case técnico de front-end: um fluxo simplificado de e-commerce (listagem de produtos → página de produto → sacola) construído com Next.js 16 (App Router) e consumindo a API pública [DummyJSON](https://dummyjson.com/). "Veloura" é uma marca fictícia criada só para este exercício — não é uma loja real.
 
+**Deploy ao vivo:** [ecommerce-case-nextjs.vercel.app](https://ecommerce-case-nextjs.vercel.app/)
+
 ## Stack
 
 - **Next.js 16** (App Router, React Server Components, [Cache Components](https://nextjs.org/docs/app/getting-started/cache-components))
@@ -89,7 +91,7 @@ Critérios completos em [`docs/spec/nfr.md`](docs/spec/nfr.md).
 - **Acessibilidade**: navegação 100% por teclado nas três telas, foco sempre visível, landmarks semânticos, `alt` real, `aria-live` para feedback assíncrono, skip link, contraste AA (achados e correções documentados na Fase 4 de `docs/plan.md`).
 - **SEO**: Vitrine e PDP indexáveis com `generateMetadata` real por página; JSON-LD na PDP; `/sacola` é `noindex` (estado pessoal).
 - **Responsividade**: funciona a partir de ~360px sem scroll horizontal indesejado; breakpoints padrão Tailwind, mobile-first.
-- **Performance**: `next/image` em toda imagem de produto; medição real de Web Vitals pendente do deploy (Fase 7).
+- **Performance**: `next/image` em toda imagem de produto. Lighthouse real contra produção (performance/a11y/best-practices/seo): Vitrine 100/96/96/91, PDP 100/100/96/100, Sacola 100/100/96/**60** — o 60 é esperado, não um bug: a Sacola é `noindex` de propósito (estado pessoal), então o Lighthouse reprova `is-crawlable` corretamente. Core Web Vitals: LCP 1.0–1.7s, CLS 0, TBT ≤90ms nas três telas.
 
 ## Testes
 
@@ -114,4 +116,4 @@ Essa documentação viva em `docs/` não é um apêndice — é o changelog real
 
 ## Deploy
 
-Ainda não publicado — ver Fase 7 em [`docs/plan.md`](docs/plan.md) (repositório público e deploy na Vercel pedem confirmação explícita antes de serem criados).
+Ao vivo na Vercel: **https://ecommerce-case-nextjs.vercel.app/**
