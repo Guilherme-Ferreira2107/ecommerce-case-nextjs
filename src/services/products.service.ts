@@ -1,10 +1,12 @@
 import { cacheLife, cacheTag } from "next/cache";
-import { dummyJsonFetch } from "@/lib/dummyjson-client";
+import { DummyJsonError, dummyJsonFetch } from "@/lib/dummyjson-client";
 import {
+  toProduct,
   toProductListResult,
+  type RawProduct,
   type RawProductListResponse,
 } from "@/lib/mappers";
-import type { ProductListResult } from "@/lib/types";
+import type { Product, ProductListResult } from "@/lib/types";
 
 export const PRODUCTS_PER_PAGE = 12;
 
@@ -28,4 +30,20 @@ export async function getProducts({
 
   const raw = await dummyJsonFetch<RawProductListResponse>(path);
   return toProductListResult(raw);
+}
+
+export async function getProduct(id: number): Promise<Product | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products");
+
+  try {
+    const raw = await dummyJsonFetch<RawProduct>(`/products/${id}`);
+    return toProduct(raw);
+  } catch (err) {
+    if (err instanceof DummyJsonError && err.status === 404) {
+      return null;
+    }
+    throw err;
+  }
 }

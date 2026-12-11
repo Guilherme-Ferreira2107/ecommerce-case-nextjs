@@ -26,6 +26,8 @@ Registro curto, em formato ADR (contexto → decisão → consequência), das es
 
 **Por quê não o modelo antigo (`fetch(..., { next: { revalidate } })`):** ainda funciona, mas lutar contra o default do scaffold (desligando `cacheComponents`) adicionaria complexidade sem ganho — é o modelo atual e estável do framework nesta versão.
 
+**Trade-off descoberto na Fase 2 — `notFound()` e status HTTP:** na PDP, produtos com `id` fora do catálogo chamam `notFound()`, mas para ids fora do `generateStaticParams` isso roda _depois_ que o streaming da resposta já começou (o shell parcial, atrás do `loading.tsx`, já foi enviado com `200`). Resultado: a página 404 renderiza corretamente, mas o status HTTP da resposta continua `200`, não `404` — comportamento documentado do Cache Components (`node_modules/next/dist/docs/app/api-reference/file-conventions/loading.md#status-codes`: "a request-time check inside the page runs after the shell is sent... so the status remains 200"). O próprio Next mitiga o impacto de SEO injetando `<meta name="robots" content="noindex">` automaticamente nessas respostas — confirmado via `curl` contra o dev server. Decisão: aceitar o trade-off (é o comportamento padrão do modelo que já adotamos) em vez de desabilitar streaming/Cache Components só para essa rota.
+
 ## 6. Styling: Tailwind CSS v4 (CSS-first, sem `tailwind.config.ts`)
 
 **Contexto:** o scaffold já vem com Tailwind v4, que configura tudo via `@import "tailwindcss"` em `globals.css` (sem arquivo de config JS/TS). **Decisão:** tokens de marca (cores, nome fictício) ficam em `src/lib/brand.ts` (valor) + `@theme` no CSS (apresentação), em vez de recriar um `tailwind.config.ts` que a v4 não exige. **Consequência:** menos um arquivo de configuração para manter.
