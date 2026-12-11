@@ -30,11 +30,33 @@ describe("cart store", () => {
     ]);
   });
 
+  it("only adjusts the matching item's quantity, leaving the others untouched", () => {
+    useCartStore.getState().addItem(product, 1);
+    useCartStore.getState().addItem({ ...product, productId: 2 }, 1);
+    useCartStore.getState().addItem({ ...product, productId: 2 }, 3);
+
+    expect(useCartStore.getState().items).toEqual([
+      { ...product, quantity: 1 },
+      { ...product, productId: 2, quantity: 4 },
+    ]);
+  });
+
   it("updates the quantity of an existing item", () => {
     useCartStore.getState().addItem(product, 1);
     useCartStore.getState().updateQuantity(product.productId, 5);
 
     expect(useCartStore.getState().items[0]?.quantity).toBe(5);
+  });
+
+  it("only updates the matching item's quantity, leaving the others untouched", () => {
+    useCartStore.getState().addItem(product, 1);
+    useCartStore.getState().addItem({ ...product, productId: 2 }, 1);
+    useCartStore.getState().updateQuantity(product.productId, 5);
+
+    expect(useCartStore.getState().items).toEqual([
+      { ...product, quantity: 5 },
+      { ...product, productId: 2, quantity: 1 },
+    ]);
   });
 
   it("removes the item when updateQuantity receives zero or less", () => {

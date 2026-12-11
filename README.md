@@ -91,12 +91,12 @@ Critérios completos em [`docs/spec/nfr.md`](docs/spec/nfr.md).
 - **Acessibilidade**: navegação 100% por teclado nas três telas, foco sempre visível, landmarks semânticos, `alt` real, `aria-live` para feedback assíncrono, skip link, contraste AA (achados e correções documentados na Fase 4 de `docs/plan.md`).
 - **SEO**: Vitrine e PDP indexáveis com `generateMetadata` real por página; JSON-LD na PDP; `/sacola` é `noindex` (estado pessoal).
 - **Responsividade**: funciona a partir de ~360px sem scroll horizontal indesejado; breakpoints padrão Tailwind, mobile-first.
-- **Performance**: `next/image` em toda imagem de produto. Lighthouse real contra produção (performance/a11y/best-practices/seo): Vitrine 100/96/96/91, PDP 100/100/96/100, Sacola 100/100/96/**60** — o 60 é esperado, não um bug: a Sacola é `noindex` de propósito (estado pessoal), então o Lighthouse reprova `is-crawlable` corretamente. Core Web Vitals: LCP 1.0–1.7s, CLS 0, TBT ≤90ms nas três telas.
+- **Performance**: `next/image` em toda imagem de produto. Lighthouse real contra produção (performance/a11y/best-practices/seo): Vitrine 100/96/96/91, PDP 100/100/96/100, Sacola 100/100/96/**60** — o 60 é esperado, não um bug: a Sacola é `noindex` de propósito (estado pessoal), então o Lighthouse reprova `is-crawlable` corretamente. Core Web Vitals: LCP 1.0–1.7s, CLS 0, TBT ≤90ms nas três telas. Evidências (desktop + mobile, Vitrine e PDP) em [`docs/evidencias-de-performance/`](docs/evidencias-de-performance/).
 
 ## Testes
 
-- **Unit/integration** (Vitest+RTL): lógica do store do carrinho, mapeamento de dados da DummyJSON, e o fluxo completo da sacola (`QuantityStepper`, `CartLineItem`, `SacolaPage` — incluindo um teste de regressão para um bug real de timing de hidratação do `persist` encontrado durante o desenvolvimento).
-- **E2E** (Playwright, `e2e/happy-path.spec.ts`): filtro de categoria → abrir produto → adicionar à sacola duas vezes (confere merge de quantidade, não duplicação) → conferir a matemática do subtotal → remover → estado vazio.
+- **Unit/integration** (Vitest+RTL): 53 testes em 9 arquivos, **100% de cobertura** (statements/branches/functions/lines) via `npm run test:coverage` — lógica do store do carrinho, mapeamento de dados da DummyJSON, tracking de analytics, slug, e o fluxo completo da sacola (`QuantityStepper`, `CartLineItem`, `SacolaPage` — incluindo um teste de regressão para um bug real de timing de hidratação do `persist` encontrado durante o desenvolvimento).
+- **E2E** (Playwright, `e2e/happy-path.spec.ts`): filtro de categoria → abrir produto → adicionar à sacola duas vezes (confere merge de quantidade, não duplicação) → conferir a matemática do subtotal → remover → estado vazio. Evidência de execução em [`docs/evidencias-de-performance/evidencia-e2e-playwright-ecommerce-case.pdf`](docs/evidencias-de-performance/evidencia-e2e-playwright-ecommerce-case.pdf).
 
 ## O que eu faria com mais tempo
 

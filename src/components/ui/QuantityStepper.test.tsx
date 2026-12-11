@@ -36,4 +36,32 @@ describe("QuantityStepper", () => {
 
     expect(screen.getByRole("button", { name: /diminuir/i })).toBeDisabled();
   });
+
+  it("disables the increase button once the max is reached", () => {
+    const onChange = vi.fn();
+    render(
+      <QuantityStepper
+        quantity={5}
+        onChange={onChange}
+        itemLabel="Camisa"
+        max={5}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: /aumentar/i })).toBeDisabled();
+  });
+
+  it("keeps the increase button enabled below the max", () => {
+    const onChange = vi.fn();
+    render(
+      <QuantityStepper
+        quantity={2}
+        onChange={onChange}
+        itemLabel="Camisa"
+        max={5}
+      />,
+    );
+
+    expect(screen.getByRole("button", { name: /aumentar/i })).toBeEnabled();
+  });
 });
