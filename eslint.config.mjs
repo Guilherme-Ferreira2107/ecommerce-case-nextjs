@@ -18,6 +18,12 @@ const eslintConfig = defineConfig([
       // Ordering is owned by prettier-plugin-tailwindcss (docs/decisions.md #8);
       // this rule doesn't resolve our custom @theme tokens correctly and fights prettier's order.
       "tailwindcss/classnames-order": "off",
+      // Global utilities declared by hand in globals.css (keyframe animation,
+      // hang-tag "hole" decoration) — intentional, not typos.
+      "tailwindcss/no-custom-classname": [
+        "warn",
+        { whitelist: ["rise-in", "hang-tag", "scroll-fade-x"] },
+      ],
     },
   },
   // Override default ignores of eslint-config-next.

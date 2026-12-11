@@ -15,8 +15,8 @@ export async function ProductGrid({ category, page }: ProductGridProps) {
   if (result.products.length === 0) {
     return (
       <EmptyState
-        title="Nenhum produto encontrado"
-        description="Essa categoria não tem produtos disponíveis agora. Tente outra categoria."
+        title="Essa tag ainda não tem peças"
+        description="Tente outra categoria ou volte para ver a vitrine completa."
       />
     );
   }
@@ -30,6 +30,7 @@ export async function ProductGrid({ category, page }: ProductGridProps) {
             key={product.id}
             product={product}
             priority={index < 4}
+            index={index}
           />
         ))}
       </div>

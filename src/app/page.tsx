@@ -2,12 +2,20 @@ import { Suspense } from "react";
 import { CategoryFilterBar } from "@/components/product/CategoryFilterBar";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { ProductGridSkeleton } from "@/components/product/ProductGridSkeleton";
+import { BRAND } from "@/lib/brand";
 import { getCategories } from "@/services/categories.service";
 
 export default function Home(props: PageProps<"/">) {
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-ink text-2xl font-bold">Vitrine</h1>
+    <div className="flex flex-col gap-8">
+      <div>
+        <p className="text-brand text-xs font-semibold tracking-[0.2em] uppercase">
+          {BRAND.tagline}
+        </p>
+        <h1 className="font-display text-ink text-5xl font-black tracking-tight uppercase sm:text-6xl">
+          Vitrine
+        </h1>
+      </div>
       <Suspense
         fallback={
           <div className="bg-surface-muted h-9 w-full animate-pulse rounded-full" />

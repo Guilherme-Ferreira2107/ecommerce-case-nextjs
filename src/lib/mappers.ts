@@ -1,3 +1,4 @@
+import { translateCategory } from "./category-labels";
 import type {
   Category,
   Product,
@@ -52,10 +53,10 @@ function toReview(raw: RawReview): ProductReview {
 }
 
 export function toCategory(raw: RawCategory): Category {
-  return { slug: raw.slug, name: raw.name };
+  return { slug: raw.slug, name: translateCategory(raw.slug, raw.name) };
 }
 
-export function toProduct(raw: RawProduct, categoryName?: string): Product {
+export function toProduct(raw: RawProduct): Product {
   const discountedPrice =
     Math.round(raw.price * (1 - raw.discountPercentage / 100) * 100) / 100;
 
@@ -63,7 +64,10 @@ export function toProduct(raw: RawProduct, categoryName?: string): Product {
     id: raw.id,
     title: raw.title,
     description: raw.description,
-    category: { slug: raw.category, name: categoryName ?? raw.category },
+    category: {
+      slug: raw.category,
+      name: translateCategory(raw.category, raw.category),
+    },
     brand: raw.brand,
     price: raw.price,
     discountPercentage: raw.discountPercentage,

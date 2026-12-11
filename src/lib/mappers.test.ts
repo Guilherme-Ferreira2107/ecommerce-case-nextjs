@@ -24,7 +24,7 @@ describe("toProduct", () => {
     expect(product.id).toBe(1);
     expect(product.category).toEqual({
       slug: "mens-shirts",
-      name: "mens-shirts",
+      name: "Camisas Masculinas",
     });
   });
 
@@ -32,5 +32,14 @@ describe("toProduct", () => {
     const product = toProduct(rawProduct);
 
     expect(product.discountedPrice).toBe(90);
+  });
+
+  it("falls back to the raw category slug when there is no translation", () => {
+    const product = toProduct({ ...rawProduct, category: "totally-unmapped" });
+
+    expect(product.category).toEqual({
+      slug: "totally-unmapped",
+      name: "totally-unmapped",
+    });
   });
 });

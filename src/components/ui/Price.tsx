@@ -2,6 +2,8 @@ interface PriceProps {
   price: number;
   discountedPrice: number;
   discountPercentage: number;
+  /** "tag" renders the hang-tag signature badge (used on product imagery); "plain" is inline text. */
+  variant?: "plain" | "tag";
 }
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
@@ -13,8 +15,22 @@ export function Price({
   price,
   discountedPrice,
   discountPercentage,
+  variant = "plain",
 }: PriceProps) {
   const hasDiscount = discountPercentage > 0 && discountedPrice < price;
+
+  if (variant === "tag") {
+    return (
+      <span className="hang-tag bg-chalk text-chalk-ink -rotate-2 rounded-sm px-2 py-1 text-xs font-bold shadow-sm">
+        {currencyFormatter.format(discountedPrice)}
+        {hasDiscount && (
+          <span className="text-chalk-ink/60 font-medium line-through">
+            {currencyFormatter.format(price)}
+          </span>
+        )}
+      </span>
+    );
+  }
 
   if (!hasDiscount) {
     return (

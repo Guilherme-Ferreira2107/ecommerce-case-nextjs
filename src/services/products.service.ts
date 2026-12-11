@@ -1,6 +1,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { dummyJsonFetch } from "@/lib/dummyjson-client";
-import { toProduct, type RawProductListResponse } from "@/lib/mappers";
+import {
+  toProductListResult,
+  type RawProductListResponse,
+} from "@/lib/mappers";
 import type { ProductListResult } from "@/lib/types";
 
 export const PRODUCTS_PER_PAGE = 12;
@@ -24,11 +27,5 @@ export async function getProducts({
     : `/products?limit=${PRODUCTS_PER_PAGE}&skip=${skip}`;
 
   const raw = await dummyJsonFetch<RawProductListResponse>(path);
-
-  return {
-    products: raw.products.map((p) => toProduct(p)),
-    total: raw.total,
-    skip: raw.skip,
-    limit: raw.limit,
-  };
+  return toProductListResult(raw);
 }
