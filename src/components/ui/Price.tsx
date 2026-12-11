@@ -6,7 +6,7 @@ interface PriceProps {
   variant?: "plain" | "tag";
 }
 
-const currencyFormatter = new Intl.NumberFormat("pt-BR", {
+export const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
   currency: "USD",
 });

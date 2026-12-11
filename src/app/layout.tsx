@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Big_Shoulders } from "next/font/google";
 import Link from "next/link";
+import { CartLink } from "@/components/cart/CartLink";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             >
               {BRAND.name}
             </Link>
+            <CartLink />
           </div>
         </header>
         <main

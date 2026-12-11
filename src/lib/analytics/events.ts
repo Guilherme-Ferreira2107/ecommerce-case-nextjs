@@ -1,7 +1,8 @@
 interface BaseItem {
   item_id: string;
   item_name: string;
-  category: string;
+  /** Ausente em eventos disparados a partir do carrinho — `CartItem` não guarda a categoria do produto. */
+  category?: string;
   price: number;
 }
 
