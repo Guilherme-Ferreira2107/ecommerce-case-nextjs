@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { currencyFormatter } from "@/components/ui/Price";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useCart } from "@/hooks/useCart";
 import type { CartItem } from "@/lib/types";
+import { buildProductPath } from "@/lib/slug";
 
 interface CartLineItemProps {
   item: CartItem;
@@ -31,7 +33,10 @@ export function CartLineItem({ item }: CartLineItemProps) {
 
   return (
     <li className="border-line flex flex-wrap items-center gap-3 border-b py-4 last:border-b-0 sm:gap-4">
-      <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+      <Link
+        href={buildProductPath({ id: item.productId, title: item.title })}
+        className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4"
+      >
         <div className="bg-surface-muted relative size-16 shrink-0 overflow-hidden rounded-sm">
           <Image
             src={item.thumbnail}
@@ -43,12 +48,14 @@ export function CartLineItem({ item }: CartLineItemProps) {
         </div>
 
         <div className="min-w-0">
-          <p className="text-ink text-sm font-medium">{item.title}</p>
+          <p className="text-ink hover:text-brand text-sm font-medium">
+            {item.title}
+          </p>
           <p className="text-ink-soft text-xs">
             {currencyFormatter.format(item.price)} / unidade
           </p>
         </div>
-      </div>
+      </Link>
 
       <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-end">
         <QuantityStepper

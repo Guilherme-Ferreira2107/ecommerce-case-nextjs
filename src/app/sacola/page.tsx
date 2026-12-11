@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { CartLineItem } from "@/components/cart/CartLineItem";
 import { CartSummary } from "@/components/cart/CartSummary";
+import { ClearCartButton } from "@/components/cart/ClearCartButton";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useCart } from "@/hooks/useCart";
@@ -47,9 +48,12 @@ export default function SacolaPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="font-display text-ink text-3xl font-extrabold uppercase">
-        Sacola
-      </h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="font-display text-ink text-3xl font-extrabold uppercase">
+          Sacola
+        </h1>
+        <ClearCartButton />
+      </div>
       <ul className="border-line rounded-lg border px-5">
         {items.map((item) => (
           <CartLineItem key={item.productId} item={item} />

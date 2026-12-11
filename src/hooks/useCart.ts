@@ -26,3 +26,11 @@ export function useCart() {
     itemCount,
   };
 }
+
+/** Quantidade de um produto específico na sacola (0 se ausente) — usado pelo card da vitrine. */
+export function useCartItemQuantity(productId: number): number {
+  return useCartStore(
+    (state) =>
+      state.items.find((item) => item.productId === productId)?.quantity ?? 0,
+  );
+}

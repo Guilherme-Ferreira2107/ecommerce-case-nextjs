@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Big_Shoulders } from "next/font/google";
-import Link from "next/link";
-import { CartLink } from "@/components/cart/CartLink";
+import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
@@ -23,17 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" className={display.variable}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <SkipLink />
-        <header className="border-line bg-surface border-b">
-          <div className="mx-auto flex max-w-6xl items-center justify-between p-4 sm:px-6">
-            <Link
-              href="/"
-              className="font-display text-ink text-xl font-extrabold tracking-wide uppercase"
-            >
-              {BRAND.name}
-            </Link>
-            <CartLink />
-          </div>
-        </header>
+        <SiteHeader />
         <main
           id="main-content"
           className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6"

@@ -1,3 +1,4 @@
+import { buildProductPath } from "./slug";
 import type { Product } from "./types";
 
 /**
@@ -25,6 +26,20 @@ export function buildProductJsonLd(product: Product, url: string) {
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
     },
+  };
+}
+
+/** JSON-LD para schema.org/ItemList — página da vitrine, lista paginada de produtos. */
+export function buildProductListJsonLd(products: Product[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: products.map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: buildProductPath(product),
+      name: product.title,
+    })),
   };
 }
 

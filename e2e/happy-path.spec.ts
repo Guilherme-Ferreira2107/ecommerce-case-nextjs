@@ -29,13 +29,14 @@ test("caminho feliz: vitrine → filtro → PDP → sacola", async ({ page }) =>
     productTitle ?? "",
   );
 
-  // adiciona o mesmo produto duas vezes — deve virar quantidade 2, não duas linhas
+  // adiciona o produto e usa o stepper que aparece no próprio PDP — deve virar
+  // quantidade 2 na mesma linha, não duas linhas
   const addToCartButton = page.getByRole("button", {
     name: /adicionar à sacola/i,
   });
   await addToCartButton.click();
   await expect(page.getByRole("status")).toHaveText(/adicionado à sacola/i);
-  await addToCartButton.click();
+  await page.getByRole("button", { name: /aumentar quantidade/i }).click();
 
   await page.getByRole("link", { name: /sacola/i }).click();
   await expect(page).toHaveURL(/\/sacola/);

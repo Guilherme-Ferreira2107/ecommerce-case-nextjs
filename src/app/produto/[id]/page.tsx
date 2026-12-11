@@ -1,43 +1,73 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { AddToCartButton } from "@/components/cart/AddToCartButton";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ViewItemTracker } from "@/components/product/ViewItemTracker";
 import { Price } from "@/components/ui/Price";
 import { buildProductJsonLd, toJsonLdScript } from "@/lib/seo";
+import { buildProductPath, parseProductId } from "@/lib/slug";
 import { getProduct, getProducts } from "@/services/products.service";
 
 export async function generateStaticParams() {
   const result = await getProducts({ page: 1 });
-  return result.products.map((product) => ({ id: String(product.id) }));
+  return result.products.map((product) => ({
+    id: buildProductPath(product).replace("/produto/", ""),
+  }));
 }
 
 export async function generateMetadata(
   props: PageProps<"/produto/[id]">,
 ): Promise<Metadata> {
   const { id } = await props.params;
-  const product = await getProduct(Number(id));
+  const productId = parseProductId(id);
+  const product = productId !== null ? await getProduct(productId) : null;
 
   if (!product) {
     return { title: "Produto não encontrado" };
   }
 
+  const canonical = buildProductPath(product);
+
   return {
     title: product.title,
     description: product.description,
+    alternates: { canonical },
+    openGraph: {
+      title: product.title,
+      description: product.description,
+      url: canonical,
+      images: product.images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.title,
+      description: product.description,
+      images: product.images,
+    },
   };
 }
 
 export default async function ProductPage(props: PageProps<"/produto/[id]">) {
   const { id } = await props.params;
-  const product = await getProduct(Number(id));
+  const productId = parseProductId(id);
+
+  if (productId === null) {
+    notFound();
+  }
+
+  const product = await getProduct(productId);
 
   if (!product) {
     notFound();
   }
 
-  const jsonLd = buildProductJsonLd(product, `/produto/${product.id}`);
+  const canonicalPath = buildProductPath(product);
+  if (`/produto/${id}` !== canonicalPath) {
+    permanentRedirect(canonicalPath);
+  }
+
+  const jsonLd = buildProductJsonLd(product, canonicalPath);
 
   return (
     <div className="flex flex-col gap-6">

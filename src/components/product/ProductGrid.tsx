@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/ui/EmptyState";
+import { buildProductListJsonLd, toJsonLdScript } from "@/lib/seo";
 import { getProducts } from "@/services/products.service";
 import { Pagination } from "./Pagination";
 import { ProductCard } from "./ProductCard";
@@ -21,8 +22,14 @@ export async function ProductGrid({ category, page }: ProductGridProps) {
     );
   }
 
+  const jsonLd = buildProductListJsonLd(result.products);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: toJsonLdScript(jsonLd) }}
+      />
       <ViewItemListTracker products={result.products} category={category} />
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {result.products.map((product, index) => (

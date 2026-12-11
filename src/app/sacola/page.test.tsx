@@ -61,4 +61,24 @@ describe("SacolaPage", () => {
 
     expect(screen.getByText("Sua sacola está vazia")).toBeInTheDocument();
   });
+
+  it("clears every item and fires remove_from_cart per item on 'Esvaziar sacola'", async () => {
+    useCartStore.getState().addItem(product, 2);
+    useCartStore
+      .getState()
+      .addItem(
+        { productId: 2, title: "Calça Jeans", price: 50, thumbnail: "/t2.jpg" },
+        1,
+      );
+    const user = userEvent.setup();
+    render(<SacolaPage />);
+
+    await user.click(screen.getByRole("button", { name: /esvaziar sacola/i }));
+
+    expect(useCartStore.getState().items).toEqual([]);
+    expect(screen.getByText("Sua sacola está vazia")).toBeInTheDocument();
+    expect(
+      (window.dataLayer ?? []).filter((e) => e.event === "remove_from_cart"),
+    ).toHaveLength(2);
+  });
 });
