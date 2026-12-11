@@ -39,7 +39,7 @@ export function ProductGallery({ images, productTitle }: ProductGalleryProps) {
               onClick={() => setActiveIndex(index)}
               aria-current={index === activeIndex}
               aria-label={`Ver imagem ${index + 1} de ${images.length} de ${productTitle}`}
-              className={`relative size-16 shrink-0 overflow-hidden rounded-sm border-2 ${
+              className={`relative size-16 shrink-0 cursor-pointer overflow-hidden rounded-sm border-2 ${
                 index === activeIndex ? "border-brand" : "border-transparent"
               }`}
             >

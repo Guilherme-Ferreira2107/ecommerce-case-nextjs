@@ -19,7 +19,7 @@ export function QuantityStepper({
         onClick={() => onChange(quantity - 1)}
         disabled={quantity <= min}
         aria-label={`Diminuir quantidade de ${itemLabel}`}
-        className="text-ink hover:bg-surface-muted px-3 py-1.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+        className="text-ink hover:bg-surface-muted cursor-pointer px-3 py-1.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-40"
       >
         −
       </button>
@@ -33,7 +33,7 @@ export function QuantityStepper({
         type="button"
         onClick={() => onChange(quantity + 1)}
         aria-label={`Aumentar quantidade de ${itemLabel}`}
-        className="text-ink hover:bg-surface-muted px-3 py-1.5 text-sm font-semibold"
+        className="text-ink hover:bg-surface-muted cursor-pointer px-3 py-1.5 text-sm font-semibold"
       >
         +
       </button>

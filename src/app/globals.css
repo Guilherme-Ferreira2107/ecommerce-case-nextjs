@@ -67,11 +67,18 @@ body {
   }
 }
 
-/* Hints that the category strip scrolls further than the viewport. */
+/* Hints that the category strip scrolls further than the viewport.
+   Desktop wraps the pills onto multiple rows instead, so no fade/scroll there. */
 .scroll-fade-x {
   mask-image: linear-gradient(
     to right,
     black calc(100% - 2rem),
     transparent 100%
   );
+}
+
+@media (min-width: 640px) {
+  .scroll-fade-x {
+    mask-image: none;
+  }
 }

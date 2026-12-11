@@ -20,7 +20,7 @@ export function CartSummary({ subtotal, itemCount }: CartSummaryProps) {
         type="button"
         disabled
         title="Fora do escopo deste case técnico"
-        className="bg-brand text-brand-ink hover:bg-brand-deep w-full rounded-md px-4 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+        className="bg-brand text-brand-ink hover:bg-brand-deep w-full cursor-pointer rounded-md px-4 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
       >
         Finalizar compra
       </button>

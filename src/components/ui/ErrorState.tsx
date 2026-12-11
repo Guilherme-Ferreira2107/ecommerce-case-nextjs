@@ -18,7 +18,7 @@ export function ErrorState({ title, description, onRetry }: ErrorStateProps) {
         <button
           type="button"
           onClick={onRetry}
-          className="bg-brand text-brand-ink rounded-md px-4 py-2 text-sm font-medium"
+          className="bg-brand text-brand-ink cursor-pointer rounded-md px-4 py-2 text-sm font-medium"
         >
           Tentar novamente
         </button>

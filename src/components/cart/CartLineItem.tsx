@@ -65,7 +65,7 @@ export function CartLineItem({ item }: CartLineItemProps) {
           type="button"
           onClick={handleRemove}
           aria-label={`Remover ${item.title} da sacola`}
-          className="text-danger hover:text-danger/80 text-sm font-medium"
+          className="text-danger hover:text-danger/80 cursor-pointer text-sm font-medium"
         >
           Remover
         </button>

@@ -47,7 +47,7 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
         type="button"
         onClick={handleClick}
         disabled={product.stock <= 0}
-        className="bg-brand text-brand-ink hover:bg-brand-deep rounded-md px-6 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+        className="bg-brand text-brand-ink hover:bg-brand-deep cursor-pointer rounded-md px-6 py-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
       >
         {product.stock <= 0 ? "Fora de estoque" : "Adicionar à sacola"}
       </button>

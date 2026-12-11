@@ -22,7 +22,7 @@ export function Pagination({ total, limit }: PaginationProps) {
         type="button"
         onClick={() => setPage(page - 1)}
         disabled={page <= 1}
-        className="border-line text-ink rounded-md border px-3 py-1.5 text-sm disabled:opacity-40"
+        className="border-line text-ink cursor-pointer rounded-md border px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-40"
       >
         Anterior
       </button>
@@ -33,7 +33,7 @@ export function Pagination({ total, limit }: PaginationProps) {
         type="button"
         onClick={() => setPage(page + 1)}
         disabled={page >= totalPages}
-        className="border-line text-ink rounded-md border px-3 py-1.5 text-sm disabled:opacity-40"
+        className="border-line text-ink cursor-pointer rounded-md border px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-40"
       >
         Próxima
       </button>
