@@ -1,9 +1,32 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CategoryFilterBar } from "@/components/product/CategoryFilterBar";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { ProductGridSkeleton } from "@/components/product/ProductGridSkeleton";
 import { BRAND } from "@/lib/brand";
+import { translateCategory } from "@/lib/category-labels";
 import { getCategories } from "@/services/categories.service";
+
+export async function generateMetadata(
+  props: PageProps<"/">,
+): Promise<Metadata> {
+  const params = await props.searchParams;
+  const categorySlug =
+    typeof params.category === "string" ? params.category : undefined;
+
+  if (!categorySlug) {
+    return {
+      title: `Vitrine · ${BRAND.name}`,
+      description: BRAND.description,
+    };
+  }
+
+  const categoryName = translateCategory(categorySlug, categorySlug);
+  return {
+    title: `Vitrine · ${categoryName} · ${BRAND.name}`,
+    description: `Produtos de ${categoryName} na ${BRAND.name}.`,
+  };
+}
 
 export default function Home(props: PageProps<"/">) {
   return (
